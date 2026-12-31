@@ -26,8 +26,8 @@ The files are in [`firmware/release`](../firmware/release).
 
 | Your CYD has | File | Settings |
 |---|---|---|
-| Anything else, or you are not sure | `ditdeck-alpha3-dev.3-full.bin` | Erased |
-| DitDeck or IW1RMM CW Encoder 7.8.0 | `ditdeck-alpha3-dev.3-app.bin` | Kept |
+| Anything else, or you are not sure | `ditdeck-alpha3-dev.4-full.bin` | Erased |
+| DitDeck or IW1RMM CW Encoder 7.8.0 | `ditdeck-alpha3-dev.4-app.bin` | Kept |
 
 ## Back up first
 
@@ -42,13 +42,13 @@ The backup can contain your Wi-Fi password. Do not share it.
 ## New board
 
 ```bash
-python3 -m esptool --chip esp32 --port PORT --baud 230400 write-flash 0x0 ditdeck-alpha3-dev.3-full.bin
+python3 -m esptool --chip esp32 --port PORT --baud 230400 write-flash 0x0 ditdeck-alpha3-dev.4-full.bin
 ```
 
 ## Update
 
 ```bash
-python3 -m esptool --chip esp32 --port PORT --baud 230400 write-flash 0x10000 ditdeck-alpha3-dev.3-app.bin
+python3 -m esptool --chip esp32 --port PORT --baud 230400 write-flash 0x10000 ditdeck-alpha3-dev.4-app.bin
 ```
 
 Wait for `Hash of data verified`. The board then restarts by itself.

@@ -37,7 +37,7 @@ input[type=checkbox]{width:auto;accent-color:var(--accent)}
 #solarStatus{font-size:.85rem;color:var(--muted)}
 </style>
 <main>
-<header><div><h1>VU22PR CW Keyer</h1><p>Based on IW1RMM · <span id="version">VU22PR alpha3-dev.3</span></p></div>
+<header><div><h1>VU22PR CW Keyer</h1><p>Based on IW1RMM · <span id="version">VU22PR alpha3-dev.4</span></p></div>
 <select id="ui" aria-label="Theme"><option value="precision">Precision Instrument</option><option value="minimal">Modern Minimal</option><option value="field">Field Professional</option></select></header>
 <section aria-label="Device status">
  <div class="row"><button id="connect" type="button">Connect</button><span id="link" role="status">Disconnected</span></div>

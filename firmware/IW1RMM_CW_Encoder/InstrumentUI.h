@@ -83,7 +83,7 @@ static const char *modeLabel(){
  return state.mode=='A'?"IAMBIC A":state.mode=='B'?"IAMBIC B":state.mode=='K'?"MANUAL":state.mode=='U'?"ULTIMATIC":"AUTO" ;
 }
 static void refresh(){if(surfaceObj)lv_obj_invalidate(surfaceObj);}
-static void note(const char *msg){notice=msg;noticeEnd=millis()+1800;refresh();}
+static void note(const char *msg,uint32_t ms){notice=msg;noticeEnd=millis()+ms;refresh();}
 static void nav(Page to){
  if((page==Page::Fist||page==Page::Result||page==Page::Audio)&&to!=Page::Fist&&to!=Page::Result&&to!=Page::Audio){
    // Never re-enable KEY partway through a held physical element.
@@ -359,7 +359,7 @@ static void layout(){
  case Page::Home:{
    const char *status=halt?"STOP":previewUntil?"TEST":tuning?"TUNE":beaconing?"BEACON":state.key?"KEY":state.cw?"CW":"IDLE";
    snprintf(v,sizeof v,"%s / %s",status,previewUntil?"KEY OFF":state.tx?"TX ON":"TX OFF");
-   target(SendTools,0,0,112,27);
+   target(state.tx?SendTools:Output,0,0,112,27);
    text(6,0,106,27,v,(state.key||!state.tx)?p.warning:p.accent,12,LV_TEXT_ALIGN_LEFT);
    target(Station,112,0,110,27);
    if(waiting)snprintf(v,sizeof v,"Q %u",waiting);
@@ -546,7 +546,8 @@ static void layout(){
  case Page::Network:
    title("Connections");
    list(SerialMode,0,winkeyMode?"USB   WinKey 1200":"USB   K3NG 115200");
-   list(Radio,1,bleClientConnected?"BLE   Connected":bleEnabled?"BLE   Waiting":"BLE   Off");
+   snprintf(v,sizeof v,"BLE   PIN %u",unsigned(blePin.load()));
+   list(Radio,1,blePin.load()?v:bleClientConnected?"BLE   Connected":bleEnabled?"BLE   Waiting":"BLE   Off");
    list(Wireless,2,"Wi-Fi / WEB / TCP",1);
    list(Legacy,3,"Classic settings");
    text(6,198,308,35,WebControl::enabled()?"WEB enabled":TcpK3ng::enabled()?"TCP 7300 enabled":"Remote services off",p.faint,12);break;
@@ -587,7 +588,7 @@ static void layout(){
    text(6,129,308,40,v,p.ink);key(Retry,6,182,308,51,"Try again",1);break;}
  case Page::About:
    title("VU22PR CW");
-   text(6,46,308,34,"Precision Instrument / A3 dev.3",p.accent,16);
+   text(6,46,308,34,"Precision Instrument / A3 dev.4",p.accent,16);
    text(6,82,308,30,"Based on IW1RMM v7.8.0",p.ink);
    text(6,113,308,30,"Mauri IW1RMM  /  VK2IDL",p.ink);
    snprintf(v,sizeof v,"GPLv3   Heap %u   Min %u",ESP.getFreeHeap(),ESP.getMinFreeHeap());
@@ -612,7 +613,7 @@ static void layout(){
    key(ReloadFeed,6,207,308,30,StationFeed::status.load()==StationFeed::Loading?"Reading SD...":"Refresh from SD",4);break;}
  default:
    title("Confirm");
-   text(5,60,310,60,page==Page::Tune?"Start continuous tune?":page==Page::Enable?"Enable radio KEY output?":
+   text(5,60,310,60,page==Page::Tune?"Tune for up to 10 seconds?":page==Page::Enable?"Enable radio KEY output?":
         page==Page::Erase?"Erase history?":"Reset serial to 001?",p.ink,16);
    key(Back,6,150,142,56,"Cancel");
    key(page==Page::Tune?StartTune:page==Page::Enable?ConfirmOutput:page==Page::Erase?ConfirmErase:ConfirmReset,

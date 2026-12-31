@@ -8,7 +8,7 @@ DitDeck is a Morse (CW) keyer you can build at home. It runs on a low-cost ESP32
 
 DitDeck is based on the [IW1RMM CW Encoder](https://github.com/mfalco1959/IW1RMM_CW_Encoder) by Mauri, IW1RMM, which grew from the original work of Ian, VK2IDL. See [credits](CREDITS.md).
 
-> **Keep the radio unplugged when you first power up, and after every firmware update.** Keying is switched on at every start.
+> **Keep the radio unplugged when you first power up, and after every firmware update.** Radio output is off at every start until you turn it on.
 
 ## What it does
 
@@ -20,6 +20,7 @@ DitDeck is based on the [IW1RMM CW Encoder](https://github.com/mfalco1959/IW1RMM
 - Text playback from a microSD card
 - Control from USB (K3NG and WinKey), Bluetooth LE or a web page on your own network
 - Ten volume levels, with the speaker circuit off between tones so it does not hum
+- Radio output off at start, with time limits on Tune, a held key and a stuck paddle
 - An optocoupler that keeps the radio electrically separate from the keyer
 
 ![Annotated home screen](docs/images/home-screen.png)
@@ -36,6 +37,7 @@ DitDeck is based on the [IW1RMM CW Encoder](https://github.com/mfalco1959/IW1RMM
 
 | Part | Status |
 |---|---|
+| Firmware alpha3-dev.4 | Adds transmit safety limits and a Bluetooth PIN. Passes the computer tests. Not yet run on a CYD. |
 | Firmware alpha3-dev.3 | Runs on a real CYD. Start-up, display, volume and hum-free sound confirmed. Paddle input, key timing and use with a radio still need testing. |
 | Keyer board v1.0 | Passes the KiCad electrical and layout checks. No test results from a finished board yet. |
 | Printed case | Design by IW1RMM. Fit with this board has not been confirmed. |

@@ -1,6 +1,20 @@
 # User guide
 
-> Keying is on at every start. To practise with the radio connected, turn it off in **Menu > Station > Send tools > TX enabled**.
+> Radio output is off at every start. You hear the tone, but the radio is not keyed until you turn TX on.
+
+## Turn the radio output on
+
+Tap **TX OFF** at the top left of the home screen, then hold the red button for about a second. The top line changes to **TX ON**. To turn it off again, tap **TX ON** and then **TX enabled**.
+
+TX also goes off when the CYD restarts. That happens when you switch between Bluetooth and Wi-Fi, and can happen when a computer program opens the USB port.
+
+| Limit | What happens |
+|---|---|
+| Tune for 10 seconds | Tune stops. TX stays on. |
+| Key held for 10 seconds | Everything stops and TX goes off. |
+| Paddle held for 20 seconds without a break | Everything stops and TX goes off. |
+
+Long QRSS elements are allowed their full length.
 
 ![Home screen](../docs/images/home-screen.png)
 
@@ -19,7 +33,7 @@
 | Log | Record a contact |
 | STOP | Stop all sending. It also ends tune and beacon, and turns off web control. |
 
-The top line shows if keying is on and how many characters are waiting.
+The top line shows if radio output is on and how many characters are waiting.
 
 ![Main pages](../docs/images/pages.png)
 
@@ -49,7 +63,7 @@ Volume goes from 0 to 10, where 0 is silent. Use **Paddle** to swap dit and dah.
 
 - **Menu > Contest** sends your report and a serial number, then counts up.
 - **Send tools > Beacon** repeats your CQ message. The first CQ goes out at once.
-- **Send tools > Tune** holds the key down until you end it or tap STOP.
+- **Send tools > Tune** holds the key down for up to 10 seconds. End it early with the same button or STOP.
 
 Follow your licence rules for beacons and unattended sending.
 
@@ -65,7 +79,7 @@ Open **Menu > Settings > Connections**.
 |---|---|
 | USB, K3NG | 115200 baud. Type text to send it, or a command from the table below. |
 | USB, WinKey | 1200 baud, for logging programs that support WinKey |
-| Bluetooth LE | Serial connection named `CW_Encoder` |
+| Bluetooth LE | Serial connection named `CW_Encoder`. Type the PIN shown on the CYD into your phone when it asks. You only do this once per phone. |
 | Web page | Join your Wi-Fi, turn WEB on, then open the address shown on the screen |
 | TCP | K3NG commands on port 7300 |
 
@@ -79,7 +93,7 @@ Open **Menu > Settings > Connections**.
 | `\A` `\B` `\K` `\O` | Iambic A, Iambic B, Manual, Auto |
 | `\N` | Swap the paddle |
 | `\X` | Keying on or off |
-| `\T` | Tune |
+| `\T` | Tune, up to 10 seconds |
 | `\C` | Clear waiting text |
 | `\PA text` | Store memory A |
 | `\MA` | Send memory A |

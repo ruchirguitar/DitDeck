@@ -25,6 +25,7 @@ atomic<bool> practice{false};
 #define portENTER_CRITICAL(x)
 #define portEXIT_CRITICAL(x)
 void universalStop(){assert(false);}
+static void note(const char *,uint32_t ms=1800);
 """+part(ui,'static void refresh(){','static bool storeConfig()')+"""
 int saves=0,queued=0,edits=0;
 const int MIN_WPM=5, DISP_WPM=0;

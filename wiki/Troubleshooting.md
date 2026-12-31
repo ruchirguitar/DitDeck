@@ -17,8 +17,10 @@ Unplug the radio before you look for a fault.
 
 | Problem | Try this |
 |---|---|
-| Sidetone works but the radio does not key | Check that the top line shows TX ON. Check R3, the direction of U1 and the IO27 wire. |
+| Sidetone works but the radio does not key | Check that the top line shows TX ON. It is off after every start: tap it, then hold the red button. Check R3, the direction of U1 and the IO27 wire. |
 | Radio sends dits when it should key steadily | Turn off the radio's own keyer. Choose straight key. |
+| Screen says "Key held too long" or "Paddle held too long" | A lever was closed for too long. Check for a shorted plug or a stuck lever, then turn TX on again. |
+| Bluetooth connects, then drops | Pair again and type the PIN shown on the CYD. If it still fails, remove `CW_Encoder` from the phone's Bluetooth list first. |
 | Radio stays keyed | Unplug KEY OUT at once. If it stops, check U1 and the solder joints of J2. If it goes on, the fault is in the cable or radio. |
 | Strange behaviour while sending | RF may be getting in. Try lower power, ferrite beads and shorter cables. |
 

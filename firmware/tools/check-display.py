@@ -46,6 +46,7 @@ struct {int getFreeHeap(){return 61234;}int getMinFreeHeap(){return 51234;}}ESP;
 int beaconIntervalSec=60,contestCounter=27,farnsworthWPM=15,sdState=0,sdCharIndex=0;
 bool paddleReversed=false,farnsworthEnabled=false,winkeyMode=false,bleEnabled=false,bleClientConnected=false,sdAvailable=true;
 std::atomic<int> qrssMode{0};
+std::atomic<unsigned> blePin{0};
 constexpr int SD_IDLE=0,SD_PAUSED=1,QRSS_OFF=0;
 const char *clockRtcStatus(){return "Absent";}
 String sdFileName="EXAMPLE.TXT",sdText="CQ CQ DE VU22PR K";
@@ -131,6 +132,9 @@ void run(){
    clockFixture::openSettings(nullptr);capture(47);
    clockFixture::openManual(nullptr);lv_textarea_set_text(clockFixture::entry,"29122026143200");capture(48);
    clockFixture::closePanel();
+   page=Page::Home;state.tx=false;capture(49);assert(hits[0].action==Output);
+   state.tx=true;capture(50);assert(hits[0].action==SendTools);
+   page=Page::Network;bleEnabled=true;blePin=482913;capture(51);bleEnabled=false;blePin=0;
    page=Page::Home;history.clear();for(int k=0;k<116;k++)history.append('W');
    config.density=1;capture(35);config.density=0;
    page=Page::Preview;preview=string(104,'W');capture(36);

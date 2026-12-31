@@ -114,9 +114,11 @@ Leave the radio **unplugged**.
 1. Plug the cables into the CYD and connect USB. With nothing in the jacks it should be silent.
 2. Plug in the paddle. One side should send dits and the other dahs. If they are swapped, use **Menu > Settings > Keyer > Paddle**.
 3. For a straight key, set the mode to **Manual**.
-4. Put a meter on continuity across the tip and sleeve of a plug in KEY OUT. If it shows nothing, swap the probes, because the output works in one direction.
-5. Hold a straight key down. The meter should show a connection while the key is down and none when you let go.
-6. Send a long message and tap **STOP**. Sending should stop at once.
+4. Turn radio output on: tap **TX OFF** at the top left, then hold the red button.
+5. Put a meter on continuity across the tip and sleeve of a plug in KEY OUT. If it shows nothing, swap the probes, because the output works in one direction.
+6. Hold a straight key down. The meter should show a connection while the key is down and none when you let go.
+7. Keep the key down for more than 10 seconds. The connection should open by itself and the screen should show TX OFF. Turn TX on again.
+8. Send a long message and tap **STOP**. Sending should stop at once.
 
 ![Plug wiring](../docs/images/plugs.png)
 
@@ -135,11 +137,11 @@ These positions come from the case and jack drawings. Tell us if yours fits diff
 
 ## 10. Connect the radio
 
-> Keying is on at every start. Turn the radio on last, and start at low power into a dummy load.
+> Radio output is off at every start. Connect the radio while the screen shows TX OFF, and start at low power into a dummy load.
 
 1. Set the radio's keyer to **straight key** or **external key**. Turn its own keyer off.
 2. Connect KEY OUT to the KEY socket. Tip is the key line and sleeve is ground.
 3. Check that your radio uses a low-voltage, positive key line. Most modern radios do. **Do not connect valve radios with grid-block or cathode keying.** Their voltage can destroy U1 and injure you.
-4. Send a few characters at low power and check STOP again.
+4. Turn TX on as in step 8, send a few characters at low power and check STOP again.
 
 The [user guide](User-Guide.md) covers the rest.

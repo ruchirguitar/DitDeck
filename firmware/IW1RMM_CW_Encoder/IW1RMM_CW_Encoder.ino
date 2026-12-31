@@ -17,6 +17,8 @@
 #include <SD.h>
 #include <XPT2046_Touchscreen.h>
 #include <Preferences.h>
+#include <soc/gpio_struct.h>
+#include "KeyGuard.h"
 #include "SidetoneOutput.h"
 #include <NimBLEDevice.h>
 #include <CwNimBLETrace.h>
@@ -50,7 +52,7 @@ namespace Instrument {
  static uint32_t weatherAt=0;
  static std::atomic<uint32_t> previewUntil{0};
  static void saveCounter(int);
- static void note(const char *);
+ static void note(const char *, uint32_t ms = 1800);
  static bool idle();
  static bool historyDirty=false;
  static unsigned visibleCount=0;
@@ -160,7 +162,7 @@ const char *clockRtcStatus() { return !rtcHardwareFound ? "Absent" : rtcValid.lo
 // ============================================================================
 const int screenWidth = 320;
 const int screenHeight = 240;
-const String VERSION = "VU22PR alpha3-dev.3 / IW1RMM 7.8.0";
+const String VERSION = "VU22PR alpha3-dev.4 / IW1RMM 7.8.0";
 const String TITLE = "IW1RMM CW ENCODER";
 RTC_NOINIT_ATTR static uint32_t radioBootValue;
 RTC_NOINIT_ATTR static uint32_t radioBootInverse;
@@ -270,7 +272,10 @@ static std::atomic<bool> macroSaveBusy{false};
 static std::atomic<unsigned> callInput{0};
 static std::atomic<unsigned> callMode{0};  // 0 CW, 1 CALL, 2 attesa rilascio del paddle
 static portMUX_TYPE rfLock = portMUX_INITIALIZER_UNLOCKED;
-static std::atomic<bool> txEnabled{true};
+// Off at every start. The operator, or a trusted host with \\X, turns it on.
+static std::atomic<bool> txEnabled{false};
+static std::atomic<uint32_t> keyLimitMs{KeyGuard::KeyMs};
+static std::atomic<uint8_t> keyTrip{KeyGuard::None};
 static bool trainerSerialBusy = false;  // protetto da rfLock
 
 // Un'operazione SD completa resta serializzata anche in caso di return anticipato.
@@ -291,6 +296,29 @@ static void setRfHigh() {
   portENTER_CRITICAL(&rfLock);
   if (!Instrument::halt && !Instrument::practice && !Instrument::previewUntil && txEnabled.load(std::memory_order_relaxed) && !callMode.load(std::memory_order_relaxed) && !Trainer::active()) digitalWrite(MORSE_OUT, HIGH);
   portEXIT_CRITICAL(&rfLock);
+}
+
+// Runs in the 1 ms timer interrupt, so it works even if the Morse task stalls.
+// It reads the output latch, which covers every path that can raise KEY.
+static void IRAM_ATTR keyGuardTick() {
+  static KeyGuard::Counter counter;
+  portENTER_CRITICAL_ISR(&rfLock);
+  if (counter.sample(GPIO.out & (1UL << MORSE_OUT), keyLimitMs.load(std::memory_order_relaxed))) {
+    GPIO.out_w1tc = 1UL << MORSE_OUT;
+    txEnabled.store(false, std::memory_order_relaxed);
+    Instrument::halt = true;
+    keyTrip.store(KeyGuard::KeyHeld, std::memory_order_relaxed);
+  }
+  portEXIT_CRITICAL_ISR(&rfLock);
+}
+
+static void tripLever() {
+  portENTER_CRITICAL(&rfLock);
+  txEnabled = false;
+  digitalWrite(MORSE_OUT, LOW);
+  Instrument::halt = true;
+  portEXIT_CRITICAL(&rfLock);
+  keyTrip = KeyGuard::LeverHeld;
 }
 
 static bool toggleTxEnabled() {
@@ -603,6 +631,14 @@ std::atomic<bool> bleEnabled{false};
 std::atomic<bool> bleClientConnected{false};
 std::atomic<bool> bleUiUpdatePending{false};
 static std::atomic<bool> bleReadvertise{false};
+// bleClientConnected is true only after PIN pairing. blePeer covers any link.
+static std::atomic<uint16_t> blePeer{BLE_HS_CONN_HANDLE_NONE};
+static std::atomic<uint32_t> blePeerSince{0};
+static std::atomic<uint32_t> blePin{0};  // Nonzero while a phone is asking for it
+static constexpr uint32_t BLE_PAIR_MS = 60000;
+static std::atomic<bool> bleFlushInput{false};
+static std::atomic<bool> bleLinkLost{false};
+static bool bleStartedCw = false;  // Protected by xMutex
 static NimBLECharacteristic *bleTxCharacteristic = nullptr;
 static std::atomic<uint16_t> bleNotifyPeer{BLE_HS_CONN_HANDLE_NONE};
 // Un solo produttore GATT e un solo consumatore (serialTask).
@@ -945,15 +981,38 @@ static inline void morseDelay(uint32_t ms) {
 // ============================================================================
 
 // Callback connessione/disconnessione client
+static bool bleTrusted(NimBLEConnInfo &peer) {
+  return peer.isEncrypted() && peer.isAuthenticated();
+}
+
 class MyServerCallbacks : public NimBLEServerCallbacks {
-  void onConnect(NimBLEServer *, NimBLEConnInfo &) override {
-    bleClientConnected = true;
+  void onConnect(NimBLEServer *, NimBLEConnInfo &peer) override {
+    blePeerSince = millis();
+    blePeer = peer.getConnHandle();
+    NimBLEDevice::startSecurity(peer.getConnHandle());
+  }
+  uint32_t onPassKeyDisplay() override {
+    // A new PIN for every attempt. It is shown on the CYD and never sent anywhere.
+    const uint32_t pin = 100000 + esp_random() % 900000;
+    blePin = pin;
     bleUiUpdatePending = true;
-    if (!winkeyMode) Serial.println("BLE: Client connected");
+    return pin;
+  }
+  void onAuthenticationComplete(NimBLEConnInfo &peer) override {
+    blePin = 0;
+    bleClientConnected = bleTrusted(peer);
+    bleUiUpdatePending = true;
+    if (!bleClientConnected) NimBLEDevice::getServer()->disconnect(peer.getConnHandle());
+    else if (!winkeyMode) Serial.println("BLE: Client paired");
   }
   void onDisconnect(NimBLEServer *, NimBLEConnInfo &, int) override {
     bleNotifyPeer = BLE_HS_CONN_HANDLE_NONE;
-    bleClientConnected = false;
+    blePeer = BLE_HS_CONN_HANDLE_NONE;
+    blePin = 0;
+    if (bleClientConnected.exchange(false)) {
+      bleFlushInput = true;
+      bleLinkLost = true;
+    }
     bleUiUpdatePending = true;
     if (bleEnabled) bleReadvertise = true;
   }
@@ -966,9 +1025,9 @@ class BleTxCallbacks : public NimBLECharacteristicCallbacks {
 };
 
 class MyCallbacks : public NimBLECharacteristicCallbacks {
-  void onWrite(NimBLECharacteristic *pCharacteristic, NimBLEConnInfo &) override {
+  void onWrite(NimBLECharacteristic *pCharacteristic, NimBLEConnInfo &peer) override {
     static bool discardLine = false;
-    if (Trainer::active()) return;
+    if (!bleTrusted(peer) || Trainer::active()) return;
     const auto &value = pCharacteristic->getValue<const NimBLEAttValue &>();
     const uint8_t *data = value.data();
     const size_t length = value.size();
@@ -3069,6 +3128,8 @@ void bleSetupTask(void *param) {
     return;
   }
 
+  NimBLEDevice::setSecurityAuth(true, true, true);  // Bond, PIN, secure connections
+  NimBLEDevice::setSecurityIOCap(BLE_HS_IO_DISPLAY_ONLY);
   auto *server = NimBLEDevice::createServer();
   auto *service = server ? server->createService(BLE_SERVICE_UUID) : nullptr;
   if (!service) {
@@ -3081,7 +3142,8 @@ void bleSetupTask(void *param) {
 
   logBleHeap("before_tx", 1, uxTaskGetStackHighWaterMark(nullptr));
   bleTxCharacteristic = service->createCharacteristic(BLE_CHARACTERISTIC_UUID_TX, NIMBLE_PROPERTY::NOTIFY);
-  auto *rx = service->createCharacteristic(BLE_CHARACTERISTIC_UUID_RX, NIMBLE_PROPERTY::WRITE);
+  auto *rx = service->createCharacteristic(BLE_CHARACTERISTIC_UUID_RX,
+      NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_ENC | NIMBLE_PROPERTY::WRITE_AUTHEN);
   if (!bleTxCharacteristic || !rx) {
     failBleSetup("characteristic_failed");
     vTaskDelete(nullptr);
@@ -3200,6 +3262,8 @@ void updateBleButton() {
   } else if (!bleEnabled) {
     lv_label_set_text(label, "BT: OFF");
     lv_obj_set_style_bg_color(btnBle, lv_color_hex(0x555555), 0);
+  } else if (const uint32_t pin = blePin.load()) {
+    lv_label_set_text_fmt(label, "PIN %u", unsigned(pin));
   } else if (bleClientConnected) {
     lv_label_set_text(label, "BT: ON");
     lv_obj_set_style_bg_color(btnBle, lv_color_hex(0x00AA00), 0);  // verde
@@ -3858,12 +3922,26 @@ void processK3ngLine(String cmd, uint32_t peer) {
   }
 }
 
+// True when a BLE line started Tune, the beacon or new text.
+static bool bleLine(const String &line) {
+  LOCK();
+  const size_t queued = buffer.length();
+  const bool active = isTuneMode || beaconActive;
+  UNLOCK();
+  processK3ngLine(line, 0);
+  LOCK();
+  const bool started = buffer.length() > queued || (!active && (isTuneMode || beaconActive));
+  if (started) bleStartedCw = true;
+  UNLOCK();
+  return started;
+}
+
 void checkSerialBle() {
   if (!bleEnabled) return;
   char *const line = bleRxLine;
   static size_t length = 0;
   static bool tooLong = false;
-  if (Trainer::active()) {
+  if (bleFlushInput.exchange(false) || Trainer::active()) {
     length = 0;
     tooLong = false;
     xQueueReset(bleRxQueue);
@@ -3878,7 +3956,8 @@ void checkSerialBle() {
     } else if (isBleLineEnd(c)) {
       if (length > 0 && !tooLong) {
         line[length] = '\0';
-        processK3ngLine(String(line), 0);
+        // The link may drop while the line runs. Ask the loop to stop it again.
+        if (bleLine(String(line)) && !bleClientConnected) bleLinkLost = true;
       }
       length = 0;
       tooLong = false;
@@ -5056,6 +5135,7 @@ void morseToneOn(int ms) {
   bool txOn = txEnabled;
   UNLOCK();
   if ((morseTcpSession & WebControl::SessionBit) && !tcpElementAllowed()) return;
+  keyLimitMs = KeyGuard::elementLimit(ms);
   if (txOn) setRfHigh();  // \X: key fisico solo se TX abilitato
   if (!muted) {
     Sidetone::play(freq, vol);
@@ -5063,6 +5143,7 @@ void morseToneOn(int ms) {
   postDisplay(DISP_TX_LED, 1);
   morseDelay(ms);
   digitalWrite(MORSE_OUT, LOW);
+  keyLimitMs = KeyGuard::KeyMs;
   Sidetone::silence();
   postDisplay(DISP_TX_LED, 0);
 }
@@ -6985,11 +7066,14 @@ void morseTask(void *parameter) {
   Serial.println("MorseTask started Core 0");
   vTaskDelay(2000 / portTICK_PERIOD_MS);  // attendi stabilizzazione pin paddle
   bool tuneWasOn=false, previewOn=false;
+  KeyGuard::Hold tuneHold, leverHold;
   bool trainerInputArmed = false;
   uint32_t trainerReleasedSince = 0;
   while (true) {
     if (Instrument::halt) {
       tuneWasOn=previewOn=false;
+      tuneHold={}; leverHold={};
+      keyLimitMs = KeyGuard::KeyMs;
       digitalWrite(MORSE_OUT, LOW);
       Sidetone::silence();
       if (!Instrument::stopping && paddleIdle()) {
@@ -7132,6 +7216,7 @@ void morseTask(void *parameter) {
       int vol = volumeLevel;
       int freq = audioTone;
       UNLOCK();
+      keyLimitMs = KeyGuard::elementLimit(KeyGuard::TuneMs);
       setRfHigh();  // PTT ON
       if (!muted) {
         Sidetone::play(freq, vol);
@@ -7144,9 +7229,27 @@ void morseTask(void *parameter) {
       digitalWrite(MORSE_OUT, LOW);  // PTT OFF
       postDisplay(DISP_TX_LED, 0);
       tuneWasOn = false;
+      keyLimitMs = KeyGuard::KeyMs;
+    }
+    if (tuneHold.sample(tuneOn, millis(), KeyGuard::TuneMs)) {
+      digitalWrite(MORSE_OUT, LOW);
+      LOCK();
+      isTuneMode = false;
+      tcpTuneOwner.store(0);
+      UNLOCK();
+      postDisplay(DISP_TUNE, 0);
+      keyTrip = KeyGuard::TuneDone;
+      continue;  // The next pass releases the sidetone and TX indicator.
     }
     if (tuneOn) {
       vTaskDelay(10 / portTICK_PERIOD_MS);
+      continue;
+    }
+
+    // A stuck paddle sends separate elements, so the key limit cannot see it.
+    if (leverHold.sample(!paddleIdle() && txEnabled && !Instrument::practice && qrssMode == QRSS_OFF,
+                         millis(), KeyGuard::LeverMs)) {
+      tripLever();
       continue;
     }
 
@@ -7289,6 +7392,7 @@ void serialTask(void *parameter) {
 // ============================================================================
 void IRAM_ATTR onMorseTimer() {
   morseTimerTick++;
+  keyGuardTick();
 }
 
 // ============================================================================
@@ -7402,6 +7506,44 @@ static void reportDiagnostics() {
 }
 #endif
 
+// UI task only. Reports key limits and stops CW left behind by a lost BLE link.
+static void serviceKeySafety() {
+  const uint8_t trip = keyTrip.exchange(KeyGuard::None);
+  if (trip == KeyGuard::KeyHeld || trip == KeyGuard::LeverHeld) onStop(nullptr);
+  if (trip) {
+    const char *text = trip == KeyGuard::TuneDone ? "Tune ended after 10 s" :
+                       trip == KeyGuard::KeyHeld ? "Key held too long / TX OFF" : "Paddle held too long / TX OFF";
+    Instrument::note(text, 6000);
+    if (!winkeyMode) Serial.println(text);
+  }
+  if (bleLinkLost.exchange(false)) {
+    LOCK();
+    const bool stop = bleStartedCw;
+    bleStartedCw = false;
+    UNLOCK();
+    if (stop) {
+      onStop(nullptr);
+      Instrument::note("Bluetooth lost / stopped", 6000);
+    }
+  } else if (bleEnabled && xSemaphoreTake(xMutex, 0) == pdTRUE) {
+    if (!buffer.length() && !morseBufferBusy && !isTuneMode && !beaconActive) bleStartedCw = false;
+    UNLOCK();
+  }
+  const uint16_t peer = blePeer.load();
+  if (peer != BLE_HS_CONN_HANDLE_NONE && !bleClientConnected && millis() - blePeerSince >= BLE_PAIR_MS) {
+    blePeerSince = millis();
+    NimBLEDevice::getServer()->disconnect(peer);
+  }
+  static uint32_t shownPin = 0;
+  const uint32_t pin = blePin.load();
+  if (pin != shownPin) {
+    shownPin = pin;
+    static char text[32];
+    if (pin) snprintf(text, sizeof(text), "Bluetooth PIN  %u", unsigned(pin));
+    Instrument::note(pin ? text : bleClientConnected ? "Bluetooth paired" : "Bluetooth not paired", pin ? BLE_PAIR_MS : 1800);
+  }
+}
+
 void loop() {
   if (!appReady) {
     delay(1000);
@@ -7439,6 +7581,7 @@ void loop() {
     }
   }
 
+  serviceKeySafety();
   processDisplayQueue();  // consuma messaggi da morseTask
   Instrument::poll();
   lv_timer_handler();     // LVGL ridisegna e processa touch

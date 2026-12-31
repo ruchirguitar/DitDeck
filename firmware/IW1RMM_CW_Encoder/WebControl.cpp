@@ -272,7 +272,7 @@ esp_err_t handle(httpd_req_t *req) {
     const bool resources = headerIs(req, "X-CW-Resources", "1");
     char json[512];
     size_t length = snprintf(json, sizeof(json),
-             "{\"version\":\"VU22PR alpha3-dev.3\",\"ip\":\"%s\",\"wpm\":%d,\"freq\":%d,\"volume\":%d,"
+             "{\"version\":\"VU22PR alpha3-dev.4\",\"ip\":\"%s\",\"wpm\":%d,\"freq\":%d,\"volume\":%d,"
              "\"ratio\":%d,\"weight\":%d,\"mode\":\"%c\",\"cw\":%u,\"key\":%u,\"tx\":%u,"
              "\"muted\":%u,\"local\":%u,\"web\":%u,\"result\":%lu,\"ok\":%u,"
              "\"cursor\":%lu,\"gap\":%u,\"more\":%u,\"events\":[",

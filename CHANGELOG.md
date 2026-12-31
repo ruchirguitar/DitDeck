@@ -1,5 +1,17 @@
 # Changelog
 
+## alpha3-dev.4, 31 December 2026
+
+Transmit safety:
+
+- Radio output (TX) is off at every start. Tap **TX OFF** on the home screen, then hold the red button to turn it on.
+- Tune stops by itself after 10 seconds.
+- A key held for 10 seconds, or a paddle held for 20 seconds without a break, stops all sending and turns TX off. Long QRSS elements are allowed their full length.
+- Bluetooth needs a six-digit PIN, shown on the CYD when a phone connects. A new PIN is made for every pairing.
+- If a paired phone disconnects, anything it started is stopped.
+
+Tested on a computer only. Not yet run on a CYD.
+
 ## alpha3-dev.3, 31 December 2026
 
 Changes from IW1RMM CW Encoder 7.8.0:
@@ -20,6 +32,6 @@ Hardware added:
 
 Known limits:
 
-- Keying is on at every start
+- Keying is on at every start (fixed in dev.4)
 - Paddle input, key output timing and STOP still need testing on finished hardware
 - The jack outline printed on board v1.0 is about 3 mm shorter than the real jack. The solder holes follow the jack datasheet.

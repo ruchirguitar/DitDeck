@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "CYD_Keyer")(type "KiCad")(uri "${KIPRJMOD}/CYD_Keyer.pretty")(options "")(descr "Project footprints"))
+)

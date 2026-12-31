@@ -1,0 +1,61 @@
+# DitDeck
+
+![DitDeck, a touchscreen Morse keyer](docs/images/banner.png)
+
+DitDeck is a Morse (CW) keyer you can build at home. It runs on a low-cost ESP32 touchscreen board, the ESP32-2432S028R or "CYD". A small open circuit board adds the paddle and radio jacks.
+
+**[Build guide](docs/build-guide.md)** · [Parts list](docs/parts-list.md) · [Flashing](docs/flashing.md) · [User guide](docs/user-guide.md) · [Troubleshooting](docs/troubleshooting.md) · [Circuit](docs/how-it-works.md)
+
+DitDeck is based on the [IW1RMM CW Encoder](https://github.com/mfalco1959/IW1RMM_CW_Encoder) by Mauri, IW1RMM, which grew from the original work of Ian, VK2IDL. See [credits](CREDITS.md).
+
+> **Keep the radio unplugged when you first power up, and after every firmware update.** Keying is switched on at every start.
+
+## What it does
+
+- Iambic A and B, automatic, Ultimatic and straight key modes, 5 to 60 WPM, and up to 100 WPM in the high-speed mode
+- Message memories, contest serial numbers, beacon and logbook
+- A three-line transcript of what was sent
+- My Fist, which measures your own dits, dahs and gaps
+- Trainer for letters, groups and words
+- Text playback from a microSD card
+- Control from USB (K3NG and WinKey), Bluetooth LE or a web page on your own network
+- Ten volume levels, with the speaker circuit off between tones so it does not hum
+- An optocoupler that keeps the radio electrically separate from the keyer
+
+![Annotated home screen](docs/images/home-screen.png)
+
+![Three themes](docs/images/themes.png)
+
+## The hardware
+
+![Exploded view with labels](docs/images/exploded.png)
+
+![Keyer board with labelled parts](docs/images/board-3d.png)
+
+## Project status
+
+| Part | Status |
+|---|---|
+| Firmware alpha3-dev.3 | Runs on a real CYD. Start-up, display, volume and hum-free sound confirmed. Paddle input, key timing and use with a radio still need testing. |
+| Keyer board v1.0 | Passes the KiCad electrical and layout checks. No test results from a finished board yet. |
+| Printed case | Design by IW1RMM. Fit with this board has not been confirmed. |
+| DS3231 clock option | Documented by IW1RMM. Not built here. |
+| Battery option | **Design only. Not built, printed or tested.** |
+
+This is a development version. If you build one, please open an issue and say what worked.
+
+## What is in this repository
+
+| Folder | Contents |
+|---|---|
+| [`docs`](docs) | Guides and drawings |
+| [`firmware/release`](firmware/release) | Files ready to flash, with checksums |
+| [`firmware/IW1RMM_CW_Encoder`](firmware/IW1RMM_CW_Encoder) | Source code |
+| [`hardware/pcb`](hardware/pcb) | KiCad project, Gerbers, parts and placement files |
+| [`hardware/case`](hardware/case) | STL files for the case |
+| [`hardware/battery-case-not-built`](hardware/battery-case-not-built) | Untested battery case draft |
+| [`wiki`](wiki) | The same guides as wiki pages |
+
+## Licence
+
+GPL v3, the same as the project it is based on. The trainer word lists are CC BY-SA 4.0. See [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md).

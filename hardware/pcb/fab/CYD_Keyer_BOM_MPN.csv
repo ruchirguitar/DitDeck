@@ -1,0 +1,8 @@
+Designator,Qty,Value,Manufacturer,MPN,Footprint,LionCircuits (checked 2026-12-11),Notes
+"C1,C2",2,100nF 50V X7R,Vishay,K104K15X7RF53L2,Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm,Global stock 7-10 days,Radial 2.5 mm lead pitch
+"R1,R2",2,10k 1/4W 1%,Yageo,MFR-25FBF52-10K,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,In stock,Axial
+R3,1,470R 1/4W 1%,Yageo,MFR-25FTE52-470R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,In stock,Axial
+U1,1,PC817-type optocoupler,Lite-On,LTV-817,Package_DIP:DIP-4_W7.62mm,In stock,Through-hole DIP-4 (not the LTV-817S SMD version)
+"J1,J2",2,3.5mm stereo jack,XKB Connection,PJ-324M0,CYD_Keyer:PJ-324M0,DNP,Customer supplies
+"J3,J5",2,PicoBlade 1x04 1.25mm vertical,Molex,53047-0410,Connector_Molex:Molex_PicoBlade_53047-0410_1x04_P1.25mm_Vertical,In stock,FIT - cable to CYD P3 / CN1
+"J4,J6",2,Pin header 1x04 2.54mm vertical,Wurth Elektronik,61300411121,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,DNP,Do not fit (alternative to J3+J5)

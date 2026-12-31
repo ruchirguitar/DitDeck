@@ -4,7 +4,7 @@
 
 DitDeck is a Morse (CW) keyer you can build at home. It runs on a low-cost ESP32 touchscreen board, the ESP32-2432S028R or "CYD". A small open circuit board adds the paddle and radio jacks.
 
-**[Build guide](docs/build-guide.md)** · [Parts list](docs/parts-list.md) · [Flashing](docs/flashing.md) · [User guide](docs/user-guide.md) · [Troubleshooting](docs/troubleshooting.md) · [Circuit](docs/how-it-works.md)
+**[Build guide](docs/build-guide.md)** · [Parts list](docs/parts-list.md) · [Flashing](docs/flashing.md) · [User guide](docs/user-guide.md) · [Troubleshooting](docs/troubleshooting.md) · [Circuit](docs/how-it-works.md) · [Wiki](https://github.com/ruchirguitar/DitDeck/wiki)
 
 DitDeck is based on the [IW1RMM CW Encoder](https://github.com/mfalco1959/IW1RMM_CW_Encoder) by Mauri, IW1RMM, which grew from the original work of Ian, VK2IDL. See [credits](CREDITS.md).
 
@@ -54,7 +54,7 @@ This is a development version. If you build one, please open an issue and say wh
 | [`hardware/pcb`](hardware/pcb) | KiCad project, Gerbers, parts and placement files |
 | [`hardware/case`](hardware/case) | STL files for the case |
 | [`hardware/battery-case-not-built`](hardware/battery-case-not-built) | Untested battery case draft |
-| [`wiki`](wiki) | The same guides as wiki pages |
+| [`wiki`](wiki) | Source of the [wiki](https://github.com/ruchirguitar/DitDeck/wiki) pages |
 
 ## Support DitDeck
 

@@ -13,6 +13,24 @@ Quantities are for one keyer.
 | 1 | Case front, case back, speaker ring | 3D printed from [`hardware/case`](../hardware/case) |
 | 1 | USB cable that carries data | Micro-USB or USB-C, to match your CYD |
 
+## Where to buy the CYD
+
+You need the **ESP32-2432S028R**, 2.8 inch, resistive touch, with the **ILI9341** display driver. Boards with the same number are also sold with an ST7789 driver, and those do not work with this firmware. Ask the seller to confirm the driver before you pay.
+
+| Country | Seller | Checked on 31 December 2026 |
+|---|---|---|
+| India | [Botbit](https://shop.botbit.in/displays-hmi/dsp-12.html) | Listing says ILI9341. In stock, ₹1,600 + 18% GST. |
+| India | [Techtonics](https://techtonics.in/product/esp32-dev-board-wifi-bluetooth-with-2-8-inch-240x320-display-tft-touchscreen-cyd/) | Listing says ILI9341. Out of stock. |
+| India | [Rytronics](https://www.rytronics.in/product/esp32-dev-board-wifi-bluetooth-with-2-8-inch-240x320-display-tft-touchscreen-cyd-with-cables/) | Listing says ILI9341, with cables. Out of stock. |
+| India | [Amazon.in, DIYmalls](https://www.amazon.in/DIYmalls-ESP32-2432S028R-Resistive-ESP-WROOM-32-Development/dp/B0CG2WQGP9) | Not confirmed. Check the driver and stock yourself. |
+| USA | [eBay, ships from Memphis](https://www.ebay.com/itm/176810154924) | Listing says ILI9341. 3 left, US $39.98. |
+| USA | [Amazon.com, MELIFE, pack of 2](https://www.amazon.com/MELIFE-Display-ESP32-2432S028R-Dual-core-Development/dp/B0DDPY97JC) | Title says ILI9341 and Type-C. Stock not confirmed. |
+| USA | [Amazon.com, DIYmalls](https://www.amazon.com/DIYmalls-ESP32-2432S028R-Resistive-ESP-WROOM-32-Development/dp/B0CG2WQGP9) | Not confirmed. Check the driver and stock yourself. |
+
+> **Buy at your own risk.** These links are only a starting point. We cannot vouch for any seller, or for the board they send, because versions change without notice. Before you pay, confirm for yourself that it is an ESP32-2432S028R with an ILI9341 display.
+
+We have not bought from or tested boards from these sellers, and these are not paid links. The printed case was made for the version with two USB sockets, so check the photos too.
+
 ## Keyer board parts
 
 | Ref | Qty | Part | Example part number | How to recognise it |

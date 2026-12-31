@@ -1,6 +1,10 @@
 # Flashing the firmware
 
-Unplug the radio first. You need a computer, a USB data cable and Python.
+Unplug the radio first.
+
+**Easiest way:** open the [web installer](https://ruchirguitar.github.io/DitDeck/#install) in Chrome or Edge on a computer. It needs no other software. It has not been tested on a board yet, so use the steps below if it fails.
+
+For the steps on this page you need a computer, a USB data cable and Python.
 
 ## Install the tool
 

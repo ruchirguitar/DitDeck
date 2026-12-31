@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-look="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DitDeck, a touchscreen Morse keyer you can build</title>
+<meta name="description" content="An open Morse (CW) keyer for the ESP32 Cheap Yellow Display, with circuit board, case, build guide and browser installer.">
+<meta property="og:title" content="DitDeck"><meta property="og:description" content="A touchscreen Morse keyer you can build at home.">
+<meta property="og:image" content="https://ruchirguitar.github.io/DitDeck/images/social-preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c121a'/%3E%3Crect x='5' y='13' width='13' height='6' rx='3' fill='%234ae3eb'/%3E%3Ccircle cx='24' cy='16' r='3' fill='%234ae3eb'/%3E%3C/svg%3E">
+<style>
+/* The three looks use the same colours as the firmware themes. */
+:root{--bg:#0c121a;--panel:#1d2b39;--ink:#f1f7fd;--soft:#afc2d5;--acc:#4ae3eb;--on:#09171d;--well:#03090e;--warn:#ff998b;--red:#c5251b;--rad:8px}
+[data-look="1"]{--bg:#f6f4ee;--panel:#e8e5f5;--ink:#191b21;--soft:#55516b;--acc:#4735c5;--on:#fff;--well:#fffefa;--warn:#ae2416;--rad:20px}
+[data-look="2"]{--bg:#101914;--panel:#26352b;--ink:#f8faf1;--soft:#c8d5ca;--acc:#d6fa43;--on:#101914;--well:#050a06;--warn:#ffad9b;--rad:2px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next",Montserrat,"Segoe UI",system-ui,sans-serif;transition:background .25s,color .25s}
+a{color:var(--acc);text-underline-offset:3px}img{max-width:100%;height:auto;display:block}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}h1{font-size:clamp(40px,6.2vw,76px);font-weight:700;letter-spacing:-.03em}
+h2{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.02em}h3{font-size:19px}p{margin:0;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin:auto}section{padding:clamp(56px,8vw,104px) 0}
+.lead{color:var(--soft);font-size:19px;max-width:60ch}h2+.lead{margin-top:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--panel)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:62px}nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+nav a:hover{color:var(--acc)}.logo{font-size:20px;font-weight:700;margin-right:auto;display:flex;gap:10px;align-items:center}
+.logo i{display:flex;gap:4px}.logo i b{height:7px;width:7px;border-radius:4px;background:var(--acc)}.logo i b:first-child{width:21px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:var(--rad);background:var(--panel);color:var(--ink);font-family:inherit;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--acc);color:var(--on)}.btn:hover{filter:brightness(1.1)}.row{display:flex;flex-wrap:wrap;gap:12px}
+.hero{padding:clamp(36px,5vw,72px) 0;overflow:hidden}.hero .wrap,.two{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero .lead{margin:22px 0 28px}.credit{margin-top:22px;font-size:15px;color:var(--soft)}
+.device{background:#0a0f14;padding:14px;border-radius:26px;box-shadow:0 30px 70px #0006}.device img{border-radius:10px;width:100%}
+.looks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.looks button{min-height:44px;padding:8px 16px;border-radius:var(--rad);border:2px solid var(--panel);background:none;color:var(--ink);font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.looks [aria-pressed=true]{border-color:var(--acc)}
+.try{background:var(--panel)}.tape{background:var(--well);color:var(--ink);border-radius:var(--rad);padding:16px 20px;font:600 clamp(20px,3vw,30px)/1.35 ui-monospace,Menlo,Consolas,monospace;height:112px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;overflow-wrap:anywhere}
+.tape small{font-size:17px;color:var(--acc);min-height:1.4em}
+#key{width:100%;min-height:150px;margin-top:14px;font-size:22px;justify-content:center;background:var(--bg);border:3px solid var(--acc);touch-action:none;user-select:none;-webkit-user-select:none}#key.down{background:var(--acc);color:var(--on)}
+.send{display:grid;gap:14px;margin-top:26px}label{font-weight:600;font-size:15px}input[type=text]{width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border-radius:var(--rad);border:2px solid var(--soft);background:var(--well);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px;margin-top:44px}.feat p{color:var(--soft);margin-top:6px;font-size:16px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}figure{margin:0}.shots img{border-radius:10px;border:7px solid #0a0f14}figcaption{color:var(--soft);font-size:15px;margin-top:8px}
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}.plates a{background:#f4f7fa;border-radius:var(--rad);overflow:hidden;display:block;aspect-ratio:3/2}.plates img{width:100%;height:100%;object-fit:contain}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:26px}ol.steps li{counter-increment:s;border-top:3px solid var(--acc);padding-top:14px;font-size:16px;color:var(--soft)}ol.steps b{display:block;color:var(--ink)}ol.steps b::before{content:counter(s) ". "}
+.alt{background:var(--panel)}.warn{border-radius:var(--rad);border:2px solid var(--warn);padding:14px 18px;margin:24px 0}
+.scroll{overflow-x:auto;margin-top:26px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px}th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--soft);vertical-align:top}th{color:var(--soft);font-size:14px}
+.plain{padding-left:20px;margin:18px 0 0}.plain li{margin:8px 0}footer{padding:44px 0;color:var(--soft);font-size:15px;border-top:1px solid var(--panel)}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}.shots{grid-template-columns:1fr 1fr}.plates{grid-template-columns:1fr 1fr}ol.steps{grid-template-columns:1fr 1fr}nav a.x{display:none}}
+@media(max-width:560px){.feat,.plates,ol.steps{grid-template-columns:1fr}nav .wrap{gap:16px}nav a.y{display:none}#buy table{min-width:0}#buy tr:first-child{display:none}#buy tr{display:block;padding:12px 0;border-bottom:1px solid var(--soft)}#buy td{display:block;padding:2px 0;border:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="logo" href="#top"><i aria-hidden="true"><b></b><b></b><b></b></i>DitDeck</a><a class="y" href="#try">Try it</a><a class="x" href="#features">Features</a><a class="x" href="#hardware">Hardware</a><a class="x" href="#buy">Buy the board</a><a href="#install">Install</a><a class="y" href="https://github.com/ruchirguitar/DitDeck">GitHub</a></div></nav>
+<header class="hero" id="top"><div class="wrap">
+<div><h1>Build your own Morse keyer</h1>
+<p class="lead">DitDeck turns a low-cost ESP32 touchscreen board into a CW keyer, trainer and logbook. The circuit board, case and firmware are all open.</p>
+<div class="row"><a class="btn main" href="https://github.com/ruchirguitar/DitDeck/wiki/Build-Guide">Read the build guide</a><a class="btn" href="#install">Install the firmware</a></div>
+<p class="credit">Based on the <a href="https://mfalco1959.github.io/IW1RMM_CW_Encoder/">IW1RMM CW Encoder</a> by Mauri, IW1RMM, which grew from the original work of Ian, VK2IDL.</p></div>
+<div><div class="device"><img id="screen" src="site/home-0.webp" width="640" height="480" alt="DitDeck home screen with speed, sent text, memory buttons and STOP"></div>
+<div class="looks" role="group" aria-label="Device theme"><button aria-pressed="true">Precision Instrument</button><button aria-pressed="false">Modern Minimal</button><button aria-pressed="false">Field Professional</button></div></div>
+</div></header>
+
+<section class="try" id="try"><div class="wrap two">
+<div><h2>Send some Morse</h2><p class="lead">Hold the key for a dah, tap it for a dit. You can also use the space bar. This demo runs in your browser and controls nothing else.</p>
+<div class="send"><div><label for="msg">Or type a message</label><input id="msg" type="text" maxlength="60" value="CQ CQ DE N0CALL K" autocomplete="off"></div>
+<div><label for="wpm">Speed: <output id="wv">18</output> WPM</label><input id="wpm" type="range" min="8" max="35" value="18"></div>
+<div class="row"><button class="btn main" id="play">Play message</button><button class="btn" id="clear">Clear</button></div></div></div>
+<div><div class="tape" aria-live="polite"><span id="out"></span><small id="marks"></small></div><button class="btn" id="key">Straight key</button></div>
+</div></section>
+
+<section id="features"><div class="wrap"><h2>What it does</h2>
+<div class="feat">
+<div><h3>Keys the way you like</h3><p>Iambic A and B, Ultimatic, automatic and straight key. 5 to 60 WPM, or up to 100 in high-speed mode.</p></div>
+<div><h3>Remembers your messages</h3><p>Three memory banks, contest serial numbers and a beacon. Tap to send, hold to edit.</p></div>
+<div><h3>Shows what you sent</h3><p>A three-line transcript with 2048 characters of history.</p></div>
+<div><h3>Helps you improve</h3><p>My Fist compares your dits, dahs and gaps with perfect timing. The trainer drills letters, groups and words.</p></div>
+<div><h3>Keeps a log</h3><p>Record contacts on a microSD card as standard ADIF files.</p></div>
+<div><h3>Starts with the radio off</h3><p>You turn radio output on at each start. Tune, a held key and a stuck paddle all have time limits.</p></div>
+</div>
+<div class="shots"><figure><img src="site/menu.webp" width="640" height="480" loading="lazy" alt="Main menu"><figcaption>Menu</figcaption></figure><figure><img src="site/contest.webp" width="640" height="480" loading="lazy" alt="Contest page"><figcaption>Contest</figcaption></figure><figure><img src="site/fist.webp" width="640" height="480" loading="lazy" alt="My Fist timing result"><figcaption>My Fist</figcaption></figure><figure><img src="site/player.webp" width="640" height="480" loading="lazy" alt="SD card text player"><figcaption>SD player</figcaption></figure></div>
+<p class="credit">Screens are rendered from the firmware with example text.</p></div></section>
+
+<section class="alt" id="hardware"><div class="wrap"><div class="two"><div><h2>One small board, two jacks</h2><p class="lead">The keyer board connects your paddle and radio to the display board. An optocoupler keeps the radio electrically separate.</p>
+<ul class="plain"><li>All parts are through-hole, so you can solder them by hand.</li><li>It uses the two 4-wire cables supplied with many CYDs.</li><li>Gerber files are ready to send to a board maker.</li></ul>
+<div class="row" style="margin-top:26px"><a class="btn main" href="https://github.com/ruchirguitar/DitDeck/raw/main/hardware/pcb/fab/CYD_Keyer_gerbers.zip">Download Gerbers</a><a class="btn" href="https://github.com/ruchirguitar/DitDeck/tree/main/hardware">All hardware files</a></div></div>
+<img src="site/exploded.webp" loading="lazy" alt="3D drawing of the case, display board, speaker and keyer board pulled apart"></div>
+<div class="plates"><a href="images/board-3d.png"><img src="images/board-3d.png" loading="lazy" alt="Keyer board with every part labelled"></a><a href="images/wiring.png"><img src="images/wiring.png" loading="lazy" alt="Complete wiring drawing"></a><a href="images/schematic.png"><img src="images/schematic.png" loading="lazy" alt="Schematic"></a></div>
+<h2 style="margin-top:88px">Five steps to on the air</h2>
+<ol class="steps"><li><b>Get the parts</b>Use the <a href="https://github.com/ruchirguitar/DitDeck/wiki/Parts-List">parts list</a>.</li><li><b>Solder the board</b>Start with the shortest parts.</li><li><b>Install the firmware</b>From this page, over USB.</li><li><b>Test on the bench</b>Use a meter, with the radio unplugged.</li><li><b>Connect the radio</b>Start at low power into a dummy load.</li></ol>
+<p style="margin-top:28px"><a href="https://github.com/ruchirguitar/DitDeck/wiki/Build-Guide">Open the full build guide</a></p></div></section>
+
+<section id="buy"><div class="wrap"><h2>Buy the display board</h2><p class="lead">You need the ESP32-2432S028R with the <strong>ILI9341</strong> display driver. Some boards with the same number have an ST7789 driver and will not work. Ask the seller before you pay.</p>
+<div class="scroll"><table><tr><th>Country</th><th>Seller</th><th>Checked 31 December 2026</th></tr>
+<tr><td>India</td><td><a href="https://shop.botbit.in/displays-hmi/dsp-12.html">Botbit</a></td><td>Listing says ILI9341. In stock, ₹1,600 + 18% GST.</td></tr>
+<tr><td>India</td><td><a href="https://www.amazon.in/DIYmalls-ESP32-2432S028R-Resistive-ESP-WROOM-32-Development/dp/B0CG2WQGP9">Amazon.in, DIYmalls</a></td><td>Not confirmed. Check driver and stock.</td></tr>
+<tr><td>USA</td><td><a href="https://www.ebay.com/itm/176810154924">eBay, ships from Memphis</a></td><td>Listing says ILI9341. 3 left, US $39.98.</td></tr>
+<tr><td>USA</td><td><a href="https://www.amazon.com/MELIFE-Display-ESP32-2432S028R-Dual-core-Development/dp/B0DDPY97JC">Amazon.com, pack of 2</a></td><td>Title says ILI9341. Stock not confirmed.</td></tr></table></div>
+<p class="warn"><strong>Buy at your own risk.</strong> These links are only a starting point. We cannot vouch for any seller, or for the board they send, because versions change without notice. Before you pay, confirm for yourself that it is an ESP32-2432S028R with an ILI9341 display.</p>
+<p class="credit">We have not tested boards from these sellers. These are not paid links. <a href="https://github.com/ruchirguitar/DitDeck/blob/main/docs/parts-list.md#where-to-buy-the-cyd">More sellers</a></p></div></section>
+
+<section class="alt" id="install"><div class="wrap"><h2>Install from your browser</h2><p class="lead">Use Chrome or Edge on a computer. You need a USB cable that carries data.</p>
+<p class="warn"><strong>Unplug the radio first.</strong> Version alpha3-dev.4 is a test version. It passes our computer tests but has not been run on a CYD yet, and this installer has not been tried on a board.</p>
+<ul class="plain" style="margin-bottom:26px"><li>Connect the CYD, press the button and choose its serial port.</li><li><strong>Updating DitDeck or IW1RMM 7.8.0?</strong> Leave "Erase device" off to keep your settings.</li><li><strong>New board, or other firmware on it?</strong> Turn "Erase device" on.</li></ul>
+<esp-web-install-button manifest="install/manifest.json"><button class="btn main" slot="activate">Install DitDeck</button><span slot="unsupported"><strong>This browser cannot install firmware.</strong> Open this page in Chrome or Edge on a computer.</span><span slot="not-allowed">The installer needs a secure (https) page.</span></esp-web-install-button>
+<p style="margin-top:24px"><a href="https://github.com/ruchirguitar/DitDeck/wiki/Flashing">Install with a command instead, or back up your board first</a></p></div></section>
+
+<section id="status"><div class="wrap two" style="align-items:start"><div><h2>Where the project stands</h2><p class="lead">DitDeck is still being tested. If you build one, <a href="https://github.com/ruchirguitar/DitDeck/issues">tell us what worked</a>.</p></div>
+<div class="scroll" style="margin:0"><table style="min-width:0"><tr><td><strong>Screen, sound, volume</strong></td><td>Confirmed on a CYD with dev.3</td></tr><tr><td><strong>Safety limits, Bluetooth PIN</strong></td><td>New in dev.4, computer tests only</td></tr><tr><td><strong>Keyer board</strong></td><td>Passes design checks, no finished board tested</td></tr><tr><td><strong>Radio use</strong></td><td>Not tested yet</td></tr><tr><td><strong>Battery option</strong></td><td>Design only, not built</td></tr></table></div></div></section>
+
+<footer><div class="wrap"><p>DitDeck by VU22PR. Firmware under GPL-3.0. <a href="https://github.com/ruchirguitar/DitDeck/blob/main/CREDITS.md">Credits and licences</a> · <a href="https://github.com/ruchirguitar/DitDeck/wiki">Wiki</a> · <a href="https://buymeacoffee.com/ruchir.vu22pr">Buy me a coffee</a></p></div></footer>
+<script>
+const $=id=>document.getElementById(id),looks=[...document.querySelectorAll('.looks button')];
+looks.forEach((b,i)=>b.onclick=()=>{document.documentElement.dataset.look=i;$('screen').src=`site/home-${i}.webp`;looks.forEach((x,j)=>x.setAttribute('aria-pressed',i===j))});
+const codes={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.','?':'..--..','/':'-..-.','.':'.-.-.-',',':'--..--','=':'-...-'};
+const chars=Object.fromEntries(Object.entries(codes).map(([a,b])=>[b,a]));
+let ac,gain,marks='',text='',downAt=0,t1,t2,run=0;
+const show=()=>{$('out').textContent=text.slice(-70);$('marks').textContent=marks.replace(/\./g,'· ').replace(/-/g,'− ')};
+function tone(on){
+ if(!ac){ac=new AudioContext();const o=ac.createOscillator();gain=ac.createGain();gain.gain.value=0;o.frequency.value=650;o.connect(gain).connect(ac.destination);o.start()}
+ ac.resume();gain.gain.setTargetAtTime(on?.18:0,ac.currentTime,.004);$('key').classList.toggle('down',on)}
+function endChar(){if(marks){text+=chars[marks]||'*';marks='';show()}}
+function press(){if(downAt)return;run++;clearTimeout(t1);clearTimeout(t2);downAt=performance.now();tone(true)}
+function release(){if(!downAt)return;const d=performance.now()-downAt;downAt=0;tone(false);marks+=d<180?'.':'-';show();t1=setTimeout(endChar,450);t2=setTimeout(()=>{if(text&&!text.endsWith(' '))text+=' '},1200)}
+const k=$('key');
+k.onpointerdown=e=>{if(e.button)return;k.setPointerCapture(e.pointerId);press()};k.onpointerup=k.onpointercancel=k.onblur=release;k.oncontextmenu=e=>e.preventDefault();
+const typing=e=>e.target.closest('input,a,summary,button:not(#key),esp-web-install-button');
+addEventListener('keydown',e=>{if(e.code==='Space'&&!typing(e)){const r=$('try').getBoundingClientRect();if(e.target===k||(r.top<innerHeight*.7&&r.bottom>innerHeight*.3)){e.preventDefault();if(!e.repeat)press()}}});
+addEventListener('keyup',e=>{if(e.code==='Space'&&downAt){e.preventDefault();release()}});addEventListener('blur',release);
+$('wpm').oninput=e=>$('wv').textContent=e.target.value;
+$('clear').onclick=()=>{run++;tone(false);clearTimeout(t1);clearTimeout(t2);marks=text='';show()};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$('play').onclick=async()=>{clearTimeout(t1);clearTimeout(t2);const me=++run;marks='';if(text&&!text.endsWith(' '))text+=' ';
+ for(const c of $('msg').value.toUpperCase()){const u=1200/$('wpm').value;if(c===' '){text+=' ';await wait(u*4);if(me!==run)return;continue}
+  if(!codes[c])continue;for(const m of codes[c]){tone(true);marks+=m;show();await wait(m==='.'?u:3*u);if(me!==run)return;tone(false);await wait(u);if(me!==run)return}
+  endChar();await wait(2*u);if(me!==run)return}};
+</script>
+</body></html>

@@ -1,0 +1,29 @@
+{
+  "name": "DitDeck",
+  "version": "alpha3-dev.4",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "https://raw.githubusercontent.com/ruchirguitar/DitDeck/main/firmware/release/bootloader.bin",
+          "offset": 4096
+        },
+        {
+          "path": "https://raw.githubusercontent.com/ruchirguitar/DitDeck/main/firmware/release/partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "https://raw.githubusercontent.com/ruchirguitar/DitDeck/main/firmware/release/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "https://raw.githubusercontent.com/ruchirguitar/DitDeck/main/firmware/release/ditdeck-alpha3-dev.4-app.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}

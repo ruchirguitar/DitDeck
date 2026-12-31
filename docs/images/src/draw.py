@@ -163,7 +163,7 @@ def screen(d, f, x, y, w, r=14):
 def screens():
     d = S(1800, 1010).head('The home screen', 'Rendered from the firmware with example text.'); X, Y, W = 460, 180, 880; k = W/320; d.rect(X-22, Y-22, W+44, W*.75+44, '#0A0F14', '#0A0F14', 0, 34); screen(d, 's0-0', X, Y, W, 6)
     k_ = lambda px, py: (X+px*k, Y+py*k)
-    L = [('L', 207, 'Status', 'tap for send tools', [k_(5, 14)]), ('L', 318, 'Speed', '− and + change it, tap the number for timing', [k_(9, 50)]), ('L', 482, 'Transcript', 'three lines, tap for history', [k_(5, 110)]), ('L', 636, 'Favourites', 'tap to send, hold to edit', [k_(10, 166)]), ('L', 766, 'Menu', 'all other pages', [k_(8, 213)]),
+    L = [('L', 207, 'Status', 'TX OFF? Tap to turn it on', [k_(5, 14)]), ('L', 318, 'Speed', '− and + change it, tap the number for timing', [k_(9, 50)]), ('L', 482, 'Transcript', 'three lines, tap for history', [k_(5, 110)]), ('L', 636, 'Favourites', 'tap to send, hold to edit', [k_(10, 166)]), ('L', 766, 'Menu', 'all other pages', [k_(8, 213)]),
          ('R', 146, 'Your callsign', 'tap to set it', [(X+160*k, 146), k_(160, 7)]), ('R', 226, 'Clock', 'UTC', [k_(316, 16)]), ('R', 401, 'Mode and pitch', 'tap for keyer settings and volume', [k_(262, 80.4), k_(247, 71)]), ('R', 766, 'STOP', 'stops everything that is sending', [k_(311, 213)]), ('R', 838, 'Log', 'new contact', [k_(180, 239), k_(163, 226)])]
     for side, y, t, s, pts in L:
         x, an = (400, 'end') if side == 'L' else (1400, 'start'); pts = [(x+(14 if side == 'L' else -14), y)]+pts; d.line(*pts, c='#0A0F14', sw=5); d.line(*pts, c='#19B8C6', sw=2.6); d.circ(*pts[-1], 7, '#19B8C6', '#fff', 2.5); d.t(x, y-2, t, 25, an=an, w=700); d.t(x, y+24, s, 17, SUB, an)

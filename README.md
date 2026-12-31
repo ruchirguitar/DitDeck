@@ -33,6 +33,17 @@ DitDeck is based on the [IW1RMM CW Encoder](https://github.com/mfalco1959/IW1RMM
 
 ![Keyer board with labelled parts](docs/images/board-3d.png)
 
+## Buy the display board
+
+You need an **ESP32-2432S028R with the ILI9341 display driver**. Some boards with the same number have an ST7789 driver and will not work, so confirm it with the seller.
+
+- **India:** [Botbit](https://shop.botbit.in/displays-hmi/dsp-12.html) · [Amazon.in](https://www.amazon.in/DIYmalls-ESP32-2432S028R-Resistive-ESP-WROOM-32-Development/dp/B0CG2WQGP9)
+- **USA:** [eBay, ships from Memphis](https://www.ebay.com/itm/176810154924) · [Amazon.com, pack of 2](https://www.amazon.com/MELIFE-Display-ESP32-2432S028R-Dual-core-Development/dp/B0DDPY97JC)
+
+> **Buy at your own risk.** These links are only a starting point. We cannot vouch for any seller, or for the board they send, because versions change without notice. Before you pay, confirm for yourself that it is an ESP32-2432S028R with an ILI9341 display.
+
+[More sellers, and what we checked](docs/parts-list.md#where-to-buy-the-cyd)
+
 ## Project status
 
 | Part | Status |

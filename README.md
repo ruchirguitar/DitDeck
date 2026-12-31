@@ -56,6 +56,10 @@ This is a development version. If you build one, please open an issue and say wh
 | [`hardware/battery-case-not-built`](hardware/battery-case-not-built) | Untested battery case draft |
 | [`wiki`](wiki) | The same guides as wiki pages |
 
+## Support DitDeck
+
+If DitDeck is useful to you, you can [buy me a coffee ☕](https://buymeacoffee.com/ruchir.vu22pr). It supports my work on DitDeck. The original CW Encoder is the work of [IW1RMM](https://github.com/mfalco1959/IW1RMM_CW_Encoder) and VK2IDL, so please visit and star that project too.
+
 ## Licence
 
 GPL v3, the same as the project it is based on. The trainer word lists are CC BY-SA 4.0. See [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md).

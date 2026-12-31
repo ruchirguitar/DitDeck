@@ -87,20 +87,19 @@ def wiring():
     d = S(1800, 1240).head('Complete wiring', 'CYD seen from the back, USB sockets on the left. Match the pin names printed on the board, not wire colours.')
     d.circ(350, 210, 52, '#2F8F8A', INK, 4); d.circ(350, 210, 20, '#C9CED3', INK, 2); d.t(420, 200, 'Speaker', 24, w=700); d.t(420, 228, '8 Ω, 40 mm, on P4', 19, SUB); d.line((340, 262), (340, 392), c=RED, sw=4); d.line((360, 262), (360, 392), sw=4)
     P = cyd_back(d, 90, 390, 9); d.t(90+43*9, 390+23*9, 'CYD', 30, '#fff', 'middle', 700); d.t(90+43*9, 390+26.5*9, 'ESP32-2432S028R', 17, '#BFD3E4', 'middle')
-    a = pins4(d, 90+55*9, 818, 'CN1', 0 or '1234', [RED, GRN, '#fff', INK]); b = pins4(d, 90+70*9, 818, 'P3', '1234', ['#fff', BLU, AMB, INK])
+    a = pins4(d, 90+55*9, 818, 'CN1', 0 or '1234', [RED, GRN, GRY, INK]); b = pins4(d, 90+70*9, 818, 'P3', '1234', [GRY, BLU, AMB, INK])
     for (px, py), n in zip(a+b, ('3V3', 'IO27', 'IO22', 'GND', 'IO21', 'IO22', 'IO35', 'GND')): d.a(f'<text transform="translate({px+5} {py-29}) rotate(-90)" font-size="15" font-weight="700" fill="#fff">{n}</text>')
     bx, by, s = 1130, 400, 15; pad = board2d(d, bx, by, s); j4, j6 = pad('J4'), pad('J6')
     for (px, py), n in zip(j4+j6, ('21', 'DAH', 'DIT', 'GND', '3V3', '27', 'NC', 'GND')): d.t(px, py-22, n, 13, '#fff', 'middle', 700)
     d.t(bx-24, by+260, 'Keyer board', 24, an='end', w=700); d.t(bx-24, by+288, 'parts side up', 19, SUB, 'end')
-    lanes = [(a[0], j6[0], RED), (a[1], j6[1], GRN), (a[3], j6[3], NET['GND']), (b[1], j4[1], BLU), (b[2], j4[2], AMB), (b[3], j4[3], NET['GND'])]
+    lanes = [(a[0], j6[0], RED), (a[1], j6[1], GRN), (a[2], j6[2], GRY), (a[3], j6[3], NET['GND']), (b[0], j4[0], GRY), (b[1], j4[1], BLU), (b[2], j4[2], AMB), (b[3], j4[3], NET['GND'])]
     for i, ((x0, y0), (x1, y1), c) in enumerate(lanes):
-        L = 1180-26*i; d.path(f'M{x0} {y0+7} V{L-12} Q{x0} {L} {x0+12} {L} H{x1-12} Q{x1} {L} {x1} {L-12} V{y1+10}', CARD, 9); d.path(f'M{x0} {y0+7} V{L-12} Q{x0} {L} {x0+12} {L} H{x1-12} Q{x1} {L} {x1} {L-12} V{y1+10}', c, 5)
+        L = 1190-24*i; d.path(f'M{x0} {y0+7} V{L-12} Q{x0} {L} {x0+12} {L} H{x1-12} Q{x1} {L} {x1} {L-12} V{y1+10}', CARD, 9); d.path(f'M{x0} {y0+7} V{L-12} Q{x0} {L} {x0+12} {L} H{x1-12} Q{x1} {L} {x1} {L-12} V{y1+10}', c, 5)
     for jx, cols in ((6.4, (AMB, BLU, '#C9CED3')), (19.7, (NET['KEY'], '#E5E9ED', '#C9CED3'))): plug(d, bx+jx*s, by-3.5*s-14, cols, ())
     d.t(bx+6.4*s-40, 190, 'Paddle', 24, an='end', w=700); d.t(bx+6.4*s-40, 218, 'tip dit, ring dah', 19, SUB, 'end'); d.t(bx+6.4*s-40, 243, 'sleeve ground', 19, SUB, 'end')
     d.t(bx+19.7*s+44, 190, 'Radio KEY input', 24, w=700); d.t(bx+19.7*s+44, 218, 'tip key line', 19, SUB); d.t(bx+19.7*s+44, 243, 'sleeve radio ground', 19, SUB)
-    for px, py in (a[2], b[0]): d.line((px, py+7), (px, 905), c=CARD, sw=9); d.line((px, py+7), (px, 905), c=GRY, sw=5); d.rect(px-7, 900, 14, 30, GRY, INK, 1.5, 5)
-    d.line((60, 954), (100, 954), c=GRY, sw=5); d.rect(98, 947, 28, 14, GRY, INK, 1.5, 5); d.t(140, 961, 'Two spare wires, not used', 20, w=700)
-    d.t(60, 994, 'CN1  IO22:  same signal as P3 IO22', 18, SUB); d.t(60, 1020, 'P3  IO21:  screen backlight', 18, SUB); d.t(60, 1046, 'Cut them short and insulate the ends.', 18, SUB)
+    d.t(60, 950, 'Two 4-wire cables', 22, w=700); d.t(60, 980, 'CN1 goes to J6, P3 goes to J4.', 18, SUB); d.t(60, 1006, 'Solder all four wires of each.', 18, SUB)
+    d.line((60, 1042), (110, 1042), c=GRY, sw=5); d.t(124, 1048, 'Grey: spare, does nothing', 18, SUB); d.t(60, 1074, 'Keep it off ground and other pins.', 18, SUB)
     d.save('wiring')
 def plugs():
     d = S(1800, 760).head('Plugs and keys', '3.5 mm stereo plugs. Swap dit and dah in Settings > Keyer if your paddle feels reversed.')

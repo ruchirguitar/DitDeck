@@ -75,20 +75,22 @@ Go by the **pin names** printed on the CYD. Wire colours differ between cables.
 1. With the power off, plug the cables into P3 and CN1.
 2. Use a meter to find which wire belongs to each pin name. Label the wires.
 3. Unplug the cables, cut the plug off the loose end and strip 3 mm.
-4. Solder each wire into the matching hole:
+4. Solder all four wires of each cable into the matching holes:
 
 | CYD socket | CYD pin | Keyer board | Use |
 |---|---|---|---|
-| P3 | IO21 | J4, 21 | Not used |
+| P3 | IO21 | J4, 21 | Spare |
 | P3 | IO22 | J4, DAH | Dah |
 | P3 | IO35 | J4, DIT | Dit |
 | P3 | GND | J4, GND | Ground |
 | CN1 | 3.3V | J6, 3V3 | Power for the pull-ups |
 | CN1 | IO27 | J6, 27 | Radio keying |
-| CN1 | IO22 | J6, NC | Not used |
+| CN1 | IO22 | J6, NC | Spare |
 | CN1 | GND | J6, GND | Ground |
 
-You can solder the two unused wires to their holes or cut and insulate them. IO21 also controls the screen backlight, so never let that wire touch ground.
+The 4-pin cables supplied with many CYDs have a wire for every pin, so solder all of them. The two spare wires do nothing on the keyer board, but their holes hold them safely in place. If your cable lacks them, the keyer works the same.
+
+IO21 controls the screen backlight, so never let that wire touch ground.
 
 ## 7. Check before power
 

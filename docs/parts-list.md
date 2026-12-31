@@ -7,7 +7,7 @@ Quantities are for one keyer.
 | Qty | Part | What to check |
 |---|---|---|
 | 1 | ESP32-2432S028R display board, "CYD", 2.8 inch | Display driver must be **ILI9341**. Versions with an ST7789 driver are not supported. |
-| 1 | DitDeck keyer board v1.0 | Order it with the Gerbers in [`hardware/pcb/fab`](../hardware/pcb/fab) |
+| 1 | DitDeck keyer board v1.0 | Order it with the Gerbers in [`hardware/pcb/fab`](../hardware/pcb/fab), or use a [prototype board](prototype-board.md) |
 | 1 | Speaker, 8 Ω, 40 mm | With a 2-pin 1.25 mm plug for the CYD's P4 socket |
 | 2 | 4-wire cables with 1.25 mm plugs | For CYD sockets P3 and CN1. Some CYDs come with them. |
 | 1 | Case front, case back, speaker ring | 3D printed from [`hardware/case`](../hardware/case) |

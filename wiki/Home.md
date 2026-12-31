@@ -5,6 +5,7 @@
 DitDeck is a touchscreen Morse keyer you can build at home. New here? Start with the [build guide](Build-Guide.md).
 
 - [Build guide](Build-Guide.md)
+- [Prototype board build](Prototype-Board.md)
 - [Parts list](Parts-List.md)
 - [Flashing](Flashing.md)
 - [User guide](User-Guide.md)

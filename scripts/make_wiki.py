@@ -6,7 +6,7 @@
 """
 import pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PAGES = [('build-guide', 'Build-Guide', 'Build guide'), ('parts-list', 'Parts-List', 'Parts list'), ('flashing', 'Flashing', 'Flashing'),
+PAGES = [('build-guide', 'Build-Guide', 'Build guide'), ('prototype-board', 'Prototype-Board', 'Prototype board build'), ('parts-list', 'Parts-List', 'Parts list'), ('flashing', 'Flashing', 'Flashing'),
          ('user-guide', 'User-Guide', 'User guide'), ('troubleshooting', 'Troubleshooting', 'Troubleshooting'),
          ('how-it-works', 'How-It-Works', 'How it works'), ('battery-option', 'Battery-Option', 'Battery option (not built)')]
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT/'wiki'

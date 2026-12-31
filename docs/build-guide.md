@@ -23,6 +23,8 @@ Use the [parts list](parts-list.md). Check that your CYD has the ILI9341 display
 
 ## 2. Order the board
 
+Cannot get a board made? [Build it on a 4 × 6 cm prototype board](prototype-board.md) instead.
+
 1. Print [`CYD_Keyer_1to1_A4.pdf`](../hardware/pcb/fab/CYD_Keyer_1to1_A4.pdf) at 100%, not "fit to page". The board outline must measure 35.0 mm across.
 2. Set a jack on the J1 outline. All five pins should land inside the five slots. The printed outline is about 3 mm shorter than the jack body, which is a known drawing error. Go by the slots.
 3. Upload [`CYD_Keyer_gerbers.zip`](../hardware/pcb/fab/CYD_Keyer_gerbers.zip) to a board maker.
@@ -61,7 +63,7 @@ Fit parts on the side with the white text and solder on the other side.
 1. **Resistors.** R1 and R2 are 10 kΩ. R3 is 470 Ω. Either way round is fine.
 2. **Capacitors.** C1 and C2 are both 100 nF. Either way round is fine.
 3. **Optocoupler U1.** The dot goes to the **square pad**. The notch faces R3.
-4. **Jacks.** The openings face out over the board edge. Push them flat, solder one pin, check they are square, then solder the rest. Fill the slots well.
+4. **Jacks.** First set the loose jacks and the CYD in the case and check that they do not touch. They sit under the CYD's ESP32 module and there is little room. The openings face out over the board edge. Push them flat, solder one pin, check they are square, then solder the rest. Fill the slots well.
 5. **Wires.** See the next step.
 
 ![Keyer board with labels](images/board-3d.png)

@@ -4,7 +4,7 @@
 
 DitDeck is a Morse (CW) keyer you can build at home. It runs on a low-cost ESP32 touchscreen board, the ESP32-2432S028R or "CYD". A small open circuit board adds the paddle and radio jacks.
 
-**[Build guide](docs/build-guide.md)** · [Parts list](docs/parts-list.md) · [Flashing](docs/flashing.md) · [User guide](docs/user-guide.md) · [Troubleshooting](docs/troubleshooting.md) · [Circuit](docs/how-it-works.md) · [Wiki](https://github.com/ruchirguitar/DitDeck/wiki)
+**[Build guide](docs/build-guide.md)** · [Build without a PCB](docs/prototype-board.md) · [Parts list](docs/parts-list.md) · [Flashing](docs/flashing.md) · [User guide](docs/user-guide.md) · [Troubleshooting](docs/troubleshooting.md) · [Circuit](docs/how-it-works.md) · [Wiki](https://github.com/ruchirguitar/DitDeck/wiki)
 
 DitDeck is based on the [IW1RMM CW Encoder](https://github.com/mfalco1959/IW1RMM_CW_Encoder) by Mauri, IW1RMM, which grew from the original work of Ian, VK2IDL. See [credits](CREDITS.md).
 
@@ -53,6 +53,7 @@ You need an **ESP32-2432S028R with the ILI9341 display driver**. Some boards wit
 | Firmware alpha3-dev.4 | Adds transmit safety limits and a Bluetooth PIN. Runs on a real CYD. Start-up, screen, sound, radio output off at start and the 10-second Tune limit confirmed. The paddle limit, Bluetooth PIN, KEY output and use with a radio still need detailed testing. |
 | Firmware alpha3-dev.3 | Runs on a real CYD. Start-up, display, volume and hum-free sound confirmed. Paddle input, key timing and use with a radio still need testing. |
 | Keyer board v1.0 | Passes the KiCad electrical and layout checks. No test results from a finished board yet. |
+| Prototype board version | Wiring checked by computer against the keyer board. Not built yet. |
 | Printed case | Design by IW1RMM. Fit with this board has not been confirmed. |
 | DS3231 clock option | Documented by IW1RMM. Not built here. |
 | Battery option | **Design only. Not built, printed or tested.** |

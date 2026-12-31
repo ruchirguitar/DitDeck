@@ -98,7 +98,9 @@ def wiring():
     for jx, cols in ((6.4, (AMB, BLU, '#C9CED3')), (19.7, (NET['KEY'], '#E5E9ED', '#C9CED3'))): plug(d, bx+jx*s, by-3.5*s-14, cols, ())
     d.t(bx+6.4*s-40, 190, 'Paddle', 24, an='end', w=700); d.t(bx+6.4*s-40, 218, 'tip dit, ring dah', 19, SUB, 'end'); d.t(bx+6.4*s-40, 243, 'sleeve ground', 19, SUB, 'end')
     d.t(bx+19.7*s+44, 190, 'Radio KEY input', 24, w=700); d.t(bx+19.7*s+44, 218, 'tip key line', 19, SUB); d.t(bx+19.7*s+44, 243, 'sleeve radio ground', 19, SUB)
-    d.t(60, 960, 'Leave unconnected', 20, w=700); d.t(60, 988, 'P3  IO21  (backlight)', 18, SUB); d.t(60, 1012, 'CN1  IO22  (same signal as P3 IO22)', 18, SUB); d.t(60, 1036, 'Insulate these two wires.', 18, SUB)
+    for px, py in (a[2], b[0]): d.line((px, py+7), (px, 905), c=CARD, sw=9); d.line((px, py+7), (px, 905), c=GRY, sw=5); d.rect(px-7, 900, 14, 30, GRY, INK, 1.5, 5)
+    d.line((60, 954), (100, 954), c=GRY, sw=5); d.rect(98, 947, 28, 14, GRY, INK, 1.5, 5); d.t(140, 961, 'Two spare wires, not used', 20, w=700)
+    d.t(60, 994, 'CN1  IO22:  same signal as P3 IO22', 18, SUB); d.t(60, 1020, 'P3  IO21:  screen backlight', 18, SUB); d.t(60, 1046, 'Cut them short and insulate the ends.', 18, SUB)
     d.save('wiring')
 def plugs():
     d = S(1800, 760).head('Plugs and keys', '3.5 mm stereo plugs. Swap dit and dah in Settings > Keyer if your paddle feels reversed.')

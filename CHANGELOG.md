@@ -10,7 +10,7 @@ Transmit safety:
 - Bluetooth needs a six-digit PIN, shown on the CYD when a phone connects. A new PIN is made for every pairing.
 - If a paired phone disconnects, anything it started is stopped.
 
-Tested on a computer only. Not yet run on a CYD.
+Runs on a real CYD. Start-up, screen, sound, radio output off at start and the 10-second Tune limit are confirmed. The paddle limit, Bluetooth PIN and KEY output still need detailed testing.
 
 ## alpha3-dev.3, 31 December 2026
 

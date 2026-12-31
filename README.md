@@ -33,6 +33,8 @@ DitDeck is based on the [IW1RMM CW Encoder](https://github.com/mfalco1959/IW1RMM
 
 ![Keyer board with labelled parts](docs/images/board-3d.png)
 
+**Project page and browser installer:** <https://ruchirguitar.github.io/DitDeck/>
+
 ## Buy the display board
 
 You need an **ESP32-2432S028R with the ILI9341 display driver**. Some boards with the same number have an ST7789 driver and will not work, so confirm it with the seller.
@@ -48,7 +50,7 @@ You need an **ESP32-2432S028R with the ILI9341 display driver**. Some boards wit
 
 | Part | Status |
 |---|---|
-| Firmware alpha3-dev.4 | Adds transmit safety limits and a Bluetooth PIN. Passes the computer tests. Not yet run on a CYD. |
+| Firmware alpha3-dev.4 | Adds transmit safety limits and a Bluetooth PIN. Runs on a real CYD. Start-up, screen, sound, radio output off at start and the 10-second Tune limit confirmed. The paddle limit, Bluetooth PIN, KEY output and use with a radio still need detailed testing. |
 | Firmware alpha3-dev.3 | Runs on a real CYD. Start-up, display, volume and hum-free sound confirmed. Paddle input, key timing and use with a radio still need testing. |
 | Keyer board v1.0 | Passes the KiCad electrical and layout checks. No test results from a finished board yet. |
 | Printed case | Design by IW1RMM. Fit with this board has not been confirmed. |
